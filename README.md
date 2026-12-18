@@ -4,7 +4,7 @@ Scanner de segurança **somente leitura** para Windows 10/11. Não apaga nem alt
 
 ## Como usar
 
-1. Copie a pasta `ScanPC` para o PC.
+1. Baixe o ZIP (Code > Download ZIP) e **extraia** a pasta inteira (botão direito > Extrair tudo). Não rode o `.bat` de dentro do ZIP.
 2. Clique com o botão direito em `ScanPC.bat` e escolha **Executar como administrador**.
 3. Ao terminar, o relatório abre no navegador (`ScanPC-<data>.html` e `.csv` na Área de Trabalho).
 
