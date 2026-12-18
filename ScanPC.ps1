@@ -329,16 +329,24 @@ function Get-FriendlyKey([string]$k) {
 
 function Get-Levenshtein([string]$a, [string]$b) {
     $n = $a.Length; $m = $b.Length
-    $d = New-Object 'int[,]' ($n + 1), ($m + 1)
-    for ($i = 0; $i -le $n; $i++) { $d[$i, 0] = $i }
-    for ($j = 0; $j -le $m; $j++) { $d[0, $j] = $j }
+    $prev = New-Object 'int[]' ($m + 1)
+    $cur  = New-Object 'int[]' ($m + 1)
+    for ($j = 0; $j -le $m; $j++) { $prev[$j] = $j }
     for ($i = 1; $i -le $n; $i++) {
+        $cur[0] = $i
         for ($j = 1; $j -le $m; $j++) {
-            $cost = if ($a[$i - 1] -ceq $b[$j - 1]) { 0 } else { 1 }
-            $d[$i, $j] = [Math]::Min([Math]::Min($d[($i - 1), $j] + 1, $d[$i, ($j - 1)] + 1), $d[($i - 1), ($j - 1)] + $cost)
+            $cost = 1
+            if ($a[$i - 1] -ceq $b[$j - 1]) { $cost = 0 }
+            $best = $prev[$j] + 1
+            $ins  = $cur[$j - 1] + 1
+            $sub  = $prev[$j - 1] + $cost
+            if ($ins -lt $best) { $best = $ins }
+            if ($sub -lt $best) { $best = $sub }
+            $cur[$j] = $best
         }
+        $tmp = $prev; $prev = $cur; $cur = $tmp
     }
-    return $d[$n, $m]
+    return $prev[$m]
 }
 
 function Test-IsExternal([string]$Ip) {
